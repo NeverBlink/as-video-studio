@@ -99,7 +99,11 @@ CADUCIDAD_INTENTO_S = 20 * 60
 
 #: De donde se saca el enlace de la salida del CLI. Se busca la URL a pelo y no
 #: la frase que la precede: la frase es copy y cambia, la URL es la URL.
-_ENLACE = re.compile(r"https://\S*claude\.com/\S*oauth\S*", re.I)
+#: Y EL DOMINIO TAMBIEN CAMBIA: segun la version, el CLI escribe
+#: `claude.com/cai/oauth/…` o `claude.ai/oauth/…`. Solo con claude.com, un
+#: usuario con un CLI que escribia claude.ai se quedaba en «no ha escrito el
+#: enlace en 60 s» con el enlace delante (03-12-2026, un alumno en su VPS).
+_ENLACE = re.compile(r"https://\S*claude\.(?:com|ai)/\S*oauth\S*", re.I)
 
 #: La linea con la que el CLI explica un fallo.
 _FALLO = re.compile(r"^\s*(Login failed:.*|Error:.*)$", re.M)

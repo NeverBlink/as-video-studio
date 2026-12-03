@@ -411,6 +411,13 @@ def prueba_login():
        "el enlace se reconoce entero, hasta el final")
     comprobar("Opening browser" not in (hallado.group(0) if hallado else ""),
        "y sin la frase de delante, que es copy y cambia")
+    # otras versiones del CLI escriben el enlace en claude.ai (03-12-2026)
+    salida_ai = salida.replace("https://claude.com/cai/oauth/",
+                               "https://claude.ai/oauth/")
+    hallado_ai = login_cli._ENLACE.search(salida_ai)
+    comprobar(hallado_ai and hallado_ai.group(0).startswith("https://claude.ai/")
+              and hallado_ai.group(0).endswith("state=xyz"),
+       "y tambien el que va a claude.ai, que escriben otras versiones del CLI")
 
     # lo que dijo el CLI, sin el hueco donde espera el codigo
     igual(login_cli._ultima_linea(
